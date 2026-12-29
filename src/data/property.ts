@@ -78,9 +78,9 @@ export const propertyData: PropertyData = {
     roadProject: 'Carretera Iquitos – Mazán – Indiana por el puente Nanay',
   },
   contact: {
-    whatsapp1: '51901551302',
-    whatsapp2: '51927780072',
-    phone1: '901 551302',
-    phone2: '927 780072',
+    whatsapp1: '901551302',
+    whatsapp2: '900449852',
+    phone1: '92778072',
+    phone2: '',
   },
 }
