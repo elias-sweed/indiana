@@ -112,7 +112,7 @@ export const Hero = () => {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--bosque)]"
+      className="hero-viewport relative flex flex-col overflow-hidden bg-[var(--bosque)]"
     >
       {/* Portada: imagen final + video con zoom de entrada */}
       <div data-hero-bg className="absolute inset-0" aria-hidden="true">
@@ -159,52 +159,55 @@ export const Hero = () => {
         aria-hidden="true"
       />
 
-      {/* Contenido */}
-      <div className="relative z-10 mx-auto max-w-5xl px-6 pb-24 pt-32 text-center">
+      {/* Contenido: se centra en el espacio libre y el indicador va en flujo, sin superponerse */}
+      <div className="hero-content relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pb-1 pt-24 text-center sm:px-6 sm:pb-5 sm:pt-32">
         <p
           data-hero
-          className="mb-6 text-[11px] uppercase tracking-[0.3em] text-white/70 md:text-xs"
+          className="hero-eyebrow mb-4 text-[10px] uppercase tracking-[0.24em] text-white/75 sm:mb-6 sm:text-[11px] sm:tracking-[0.3em] md:text-xs"
         >
           UNA OPORTUNIDAD EN EL CORAZÓN DE LORETO
         </p>
 
         <h1
           data-hero
-          className="mb-6 font-serif text-4xl font-bold leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-7xl"
+          className="hero-title mb-4 font-serif text-[clamp(1.95rem,10vw,2.25rem)] font-bold leading-[1.06] text-white sm:mb-6 sm:text-5xl sm:leading-[1.05] md:text-6xl lg:text-7xl"
         >
           TU PRÓXIMA INVERSIÓN ESTÁ EN INDIANA
         </h1>
 
-        <p data-hero className="mx-auto mb-10 max-w-2xl text-base text-white/70 md:text-lg">
+        <p
+          data-hero
+          className="hero-subtitle mx-auto mb-6 max-w-2xl text-[15px] leading-relaxed text-white/75 sm:mb-10 sm:text-base md:text-lg"
+        >
           Terreno ubicado en Calle Malecón San José, Indiana – Loreto.
         </p>
 
-        <div data-hero className="flex flex-col justify-center gap-4 sm:flex-row">
+        <div data-hero className="hero-actions flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
           <a
             href="#propiedad"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-[13px] font-semibold tracking-[0.15em] text-[var(--bosque)] transition-colors hover:bg-[var(--blanco-calido)]"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[var(--bosque)] transition-[background-color,scale] duration-200 hover:bg-[var(--blanco-calido)] active:scale-[0.98] sm:w-auto sm:px-8 sm:py-4 sm:text-[13px] sm:tracking-[0.15em]"
           >
             DESCUBRIR LA PROPIEDAD
           </a>
           <a
             href="#galeria"
-            className="inline-flex items-center justify-center rounded-full border-2 border-white/40 px-8 py-4 text-[13px] font-semibold tracking-[0.15em] text-white transition-colors hover:bg-white/10"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-white/40 px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-white transition-[background-color,scale] duration-200 hover:bg-white/10 active:scale-[0.98] sm:w-auto sm:px-8 sm:py-4 sm:text-[13px] sm:tracking-[0.15em]"
           >
             VER GALERÍA
           </a>
         </div>
       </div>
 
-      {/* Indicador de scroll */}
+      {/* Indicador de scroll (siempre debajo de los botones, también en pantallas bajas) */}
       <a
         data-hero
         href="#propiedad"
         aria-label="Bajar a la siguiente sección"
-        className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-white/70 transition-colors hover:text-white"
+        className="hero-indicator relative z-10 mx-auto flex shrink-0 flex-col items-center gap-1.5 px-4 pb-4 pt-2 text-white/70 transition-colors hover:text-white sm:gap-2 sm:pb-8 sm:pt-3"
       >
-        <span className="text-[10px] uppercase tracking-[0.3em]">Desplázate</span>
-        <span className="flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/30">
-          <ArrowDown className="h-4 w-4" />
+        <span className="text-[9px] uppercase tracking-[0.3em] sm:text-[10px]">Desplázate</span>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 motion-safe:animate-bounce sm:h-10 sm:w-10">
+          <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </span>
       </a>
     </section>

@@ -13,6 +13,14 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -22,6 +30,85 @@ body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* En móvil: sin retardo de doble toque ni destello azul al pulsar */
+a,
+button,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Portada: en móvil usa el viewport visible real (svh) con respaldo en vh */
+.hero-viewport {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Móviles en horizontal (pantallas bajas): portada compacta para que quepa completa */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-content {
+    padding-top: 4.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.4rem;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-title {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1.35rem, 5vw, 1.9rem);
+    line-height: 1.06;
+  }
+
+  .hero-subtitle {
+    margin-bottom: 0.85rem;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    width: auto;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  .hero-actions a {
+    width: auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 11px;
+  }
+
+  .hero-indicator {
+    gap: 0.2rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-indicator > span:last-child {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  /* Menú móvil compacto en horizontal: una sola fila de enlaces y todo visible sin desplazar */
+  .menu-body {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .menu-nav {
+    max-width: none !important;
+  }
+
+  .menu-note {
+    margin-top: 0.75rem;
+    max-width: 24rem;
+  }
 }
 
 h1, h2, h3, h4 {

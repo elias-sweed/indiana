@@ -1,7 +1,12 @@
-import { Church, Fuel, Hotel, Landmark, Store } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Church, ExternalLink, Fuel, Hotel, Landmark, Store } from 'lucide-react'
 import { propertyData } from '../data/property'
 import { ElectricCard } from './ElectricCard'
 import { SectionTitle } from './SectionTitle'
+
+// En teléfonos y pantallas estrechas se muestra una vista previa estática del mapa:
+// el iframe de OpenStreetMap no se adapta bien a móvil y además ahorra peticiones externas
+const STATIC_MAP_QUERY = '(pointer: coarse), (max-width: 767px)'
 
 const REFERENCES = [
   { name: 'Iglesia Pentecostés', detail: 'Referencia religiosa', icon: Church },
@@ -13,6 +18,17 @@ const REFERENCES = [
 
 export const Location = () => {
   const { location, districtPhotos } = propertyData
+  const [staticMap, setStaticMap] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(STATIC_MAP_QUERY).matches,
+  )
+
+  useEffect(() => {
+    const media = window.matchMedia(STATIC_MAP_QUERY)
+    const sync = () => setStaticMap(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
 
   return (
     <section id="ubicacion" className="bg-[var(--blanco-calido)] py-24 md:py-32">
@@ -48,20 +64,49 @@ export const Location = () => {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div data-reveal="left">
             <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--bosque)]/10 bg-white shadow-sm">
-              <iframe
-                title="Ubicación de Indiana, Loreto en el mapa"
-                src={location.embedUrl}
-                className="h-[380px] w-full md:h-[440px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              {staticMap ? (
+                <a
+                  href={location.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Abrir la ubicación de Indiana, Loreto en el mapa"
+                  className="group relative block"
+                >
+                  <img
+                    src="/images/mapa-indiana.jpg"
+                    alt="Mapa de Indiana, Loreto, Perú, con la ubicación del terreno junto al río Amazonas"
+                    width={1020}
+                    height={1140}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[380px] w-full object-cover md:h-[440px]"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/50 via-black/15 to-transparent p-3 pt-14">
+                    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[var(--bosque)] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg transition-transform duration-300 group-active:scale-95">
+                      Abrir mapa
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
+                    </span>
+                    <span className="whitespace-nowrap pb-1 text-[10px] font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                      © OpenStreetMap
+                    </span>
+                  </span>
+                </a>
+              ) : (
+                <iframe
+                  title="Ubicación de Indiana, Loreto en el mapa"
+                  src={location.embedUrl}
+                  className="h-[380px] w-full md:h-[440px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
             </div>
 
             <a
               href={location.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-[var(--bosque)] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--bosque)] px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
             >
               Ver mapa más grande
             </a>

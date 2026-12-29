@@ -32,6 +32,16 @@ const OVERLAY_FRAME = {
   '--gn-muted': 'rgba(245, 243, 237, 0.72)',
 } as CSSProperties
 
+// En el menú móvil los enlaces necesitan un área táctil de ~44 px de alto
+const OVERLAY_FRAME_TAP = {
+  ...OVERLAY_FRAME,
+  '--gn-x': '15px',
+  '--gn-y': '14px',
+  '--gn-font': '13px',
+  // Fuerza una distribución 3 + 2 en lugar de 4 + 1 en pantallas de ~390 px
+  maxWidth: '300px',
+} as CSSProperties
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -46,14 +56,17 @@ export const Navbar = () => {
 
   useEffect(() => {
     if (!isMenuOpen) return
-    const previousOverflow = document.body.style.overflow
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsMenuOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [isMenuOpen])
@@ -67,11 +80,11 @@ export const Navbar = () => {
             : 'bg-gradient-to-b from-[var(--bosque)]/60 to-transparent'
         }`}
       >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 sm:py-4">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:px-6 sm:py-4">
           <a
             href="#inicio"
             onClick={() => setActiveIndex(0)}
-            className={`shrink-0 leading-none transition-colors ${
+            className={`-my-2 shrink-0 py-2 leading-none transition-colors ${
               isScrolled ? 'text-[var(--bosque)]' : 'text-white'
             }`}
           >
@@ -107,7 +120,7 @@ export const Navbar = () => {
             <a
               href="#contacto"
               onClick={() => setActiveIndex(NAV_LINKS.length - 1)}
-              className="hidden rounded-full bg-[var(--dorado-champan)] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--bosque)] transition-opacity hover:opacity-90 sm:inline-flex"
+              className="hidden min-h-11 items-center rounded-full bg-[var(--dorado-champan)] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--bosque)] transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Solicitar información
             </a>
@@ -117,7 +130,7 @@ export const Navbar = () => {
               aria-label="Abrir menú"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
-              className={`rounded-lg p-2 transition-colors lg:hidden ${
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors lg:hidden ${
                 isScrolled
                   ? 'text-[var(--bosque)] hover:bg-[var(--bosque)]/5'
                   : 'text-white hover:bg-white/10'
@@ -146,14 +159,14 @@ export const Navbar = () => {
               type="button"
               onClick={() => setIsMenuOpen(false)}
               aria-label="Cerrar menú"
-              className="-mr-2 rounded-lg p-2 text-white transition-colors hover:bg-white/10"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10"
             >
               <X className="h-6 w-6" />
             </button>
           </div>
 
           <div
-            className="flex flex-1 flex-col items-center justify-center py-10"
+            className="menu-body flex flex-1 flex-col items-center justify-center py-10"
             onClick={(event) => {
               if ((event.target as Element).closest('a')) setIsMenuOpen(false)
             }}
@@ -175,10 +188,10 @@ export const Navbar = () => {
               timeVariance={300}
               gooeyness={0.5}
               wobble={0.5}
-              className="max-w-full justify-center"
-              style={OVERLAY_FRAME}
+              className="menu-nav max-w-full justify-center"
+              style={OVERLAY_FRAME_TAP}
             />
-            <p className="mt-8 max-w-[17rem] text-center text-[13px] leading-relaxed text-white/55">
+            <p className="menu-note mt-8 max-w-[17rem] text-center text-[13px] leading-relaxed text-white/55">
               Terreno de 1 000 m² en Indiana, Loreto. Atención directa con el propietario.
             </p>
           </div>

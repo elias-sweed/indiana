@@ -27,12 +27,12 @@ export const Footer = () => {
               Navegación
             </h4>
             <nav>
-              <ul className="grid grid-cols-2 gap-3">
+              <ul className="grid grid-cols-2 gap-x-3">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-[13px] text-white/50 transition-colors hover:text-white"
+                      className="inline-flex min-h-11 items-center text-[13px] text-white/50 transition-colors hover:text-white"
                     >
                       {link.label}
                     </a>
@@ -46,13 +46,13 @@ export const Footer = () => {
             <h4 className="mb-4 text-[13px] font-medium uppercase tracking-[0.2em] text-white/60">
               Contactos
             </h4>
-            <ul className="space-y-3 text-[13px] text-white/50">
+            <ul className="space-y-0 text-[13px] text-white/50">
               <li>
                 <a
                   href={`https://wa.me/${contact.whatsapp1}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-white"
                 >
                   {contact.phone1}
                 </a>
@@ -62,7 +62,7 @@ export const Footer = () => {
                   href={`https://wa.me/${contact.whatsapp2}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-white"
                 >
                   {contact.phone2}
                 </a>
@@ -86,13 +86,13 @@ export const Footer = () => {
             © {new Date().getFullYear()} Indiana Real Estate. Todos los derechos reservados.
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex gap-1">
             <a
               href={`https://wa.me/${contact.whatsapp1}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="text-white/50 transition-colors hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-white/5 hover:text-white"
             >
               <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
             </a>
@@ -101,7 +101,7 @@ export const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-white/50 transition-colors hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-white/5 hover:text-white"
             >
               <Camera className="h-5 w-5" strokeWidth={1.75} />
             </a>

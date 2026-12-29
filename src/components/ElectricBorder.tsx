@@ -20,6 +20,8 @@ export interface ElectricBorderProps {
   interactive?: boolean;
   cursorRadius?: number;
   theme?: 'dark' | 'light';
+  /** En pantallas táctiles usa un contorno estático (sin WebGL) para ahorrar contexto GPU */
+  staticOnCoarse?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -479,6 +481,7 @@ const ElectricBorder = ({
   interactive = true,
   cursorRadius = 90,
   theme = 'dark',
+  staticOnCoarse = false,
   className = '',
   style
 }: ElectricBorderProps) => {
@@ -486,9 +489,17 @@ const ElectricBorder = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const [generation, setGeneration] = useState(0);
+  const [noGl, setNoGl] = useState(false);
+  const [coarsePointer] = useState(
+    () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+  );
+  const lite = (staticOnCoarse && coarsePointer) || noGl;
 
   const base = parseColor(color);
   const lightTheme = theme === 'light';
+  const glowBase = glowColor ? parseColor(glowColor) : base;
+  const rgba = (channels: number[], alpha: number) =>
+    `rgba(${channels.map(channel => Math.round(clamp(channel, 0, 1) * 255)).join(', ')}, ${alpha})`;
   const settings: Settings = {
     // En fondos claros el núcleo debe conservar el dorado (si se aclara se vuelve crema y se pierde)
     core: lightTheme ? base.map(channel => clamp(channel * 0.96, 0, 1)) : base.map(channel => channel + (1 - channel) * 0.55),
@@ -518,6 +529,7 @@ const ElectricBorder = ({
   });
 
   useEffect(() => {
+    if (lite) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -531,7 +543,11 @@ const ElectricBorder = ({
       powerPreference: 'default'
     });
     const program = gl ? link(gl) : null;
-    if (!gl || !program) return;
+    if (!gl || !program) {
+      // Sin WebGL2 (o sin contextos disponibles): contorno estático de respaldo
+      setNoGl(true);
+      return;
+    }
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vao = gl.createVertexArray();
@@ -832,17 +848,30 @@ const ElectricBorder = ({
         gl.deleteProgram(program.program);
       }
     };
-  }, [generation]);
+  }, [generation, lite]);
 
   return (
     <div ref={containerRef} className={`relative isolate ${className}`.trim()} style={{ borderRadius, ...style }}>
       {children}
-      <canvas
-        ref={canvasRef}
-        className="pointer-events-none absolute z-[1] block"
-        style={{ top: -MARGIN, left: -MARGIN }}
-        aria-hidden="true"
-      />
+      {lite ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute z-[1]"
+          style={{
+            inset: -(settings.offset + 1),
+            borderRadius: settings.borderRadius + settings.offset + 1,
+            border: `${Math.max(1, settings.thickness)}px solid ${rgba(base, lightTheme ? 0.78 : 0.9)}`,
+            boxShadow: `0 0 ${Math.round(8 + settings.glow * 8)}px ${rgba(glowBase, lightTheme ? 0.3 : 0.38)}`
+          }}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute z-[1] block"
+          style={{ top: -MARGIN, left: -MARGIN }}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 };

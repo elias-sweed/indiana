@@ -53,6 +53,7 @@ export const ElectricCard = ({ children, theme = 'light', className = '' }: Elec
   <ElectricBorder
     {...(theme === 'dark' ? DARK_BORDER : LIGHT_BORDER)}
     theme={theme}
+    staticOnCoarse={theme === 'light'}
     className={`h-full ${className}`.trim()}
   >
     {children}

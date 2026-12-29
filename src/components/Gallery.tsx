@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { propertyData } from '../data/property'
 import Folder, { type FolderItem } from './Folder'
 import { SectionTitle } from './SectionTitle'
@@ -5,7 +6,39 @@ import { SectionTitle } from './SectionTitle'
 const TERRAIN_TITLES = ['Portada', 'Vista 01', 'Vista 02', 'Vista 03']
 const ENTORNO_TITLES = ['Entorno 01', 'Entorno 02']
 
+const SMALL_QUERY = '(max-width: 360px)'
+const MEDIUM_QUERY = '(max-width: 410px)'
+const COARSE_QUERY = '(pointer: coarse)'
+// Escala de las carpetas según el ancho: así las fotos abiertas y ampliadas caben completas
+const folderSizeFor = (width: number) => (width <= 360 ? 0.92 : width <= 410 ? 1.06 : 1.2)
+
 export const Gallery = () => {
+  const [folderSize, setFolderSize] = useState(() =>
+    typeof window !== 'undefined' ? folderSizeFor(window.innerWidth) : 1.2,
+  )
+  // En pantallas táctiles se desactiva el arrastre: así deslizar sobre una foto desplaza la página
+  const [canDrag, setCanDrag] = useState(
+    () => !(typeof window !== 'undefined' && window.matchMedia(COARSE_QUERY).matches),
+  )
+
+  useEffect(() => {
+    const small = window.matchMedia(SMALL_QUERY)
+    const medium = window.matchMedia(MEDIUM_QUERY)
+    const coarse = window.matchMedia(COARSE_QUERY)
+    const sync = () => {
+      setFolderSize(folderSizeFor(window.innerWidth))
+      setCanDrag(!coarse.matches)
+    }
+    sync()
+    small.addEventListener('change', sync)
+    medium.addEventListener('change', sync)
+    coarse.addEventListener('change', sync)
+    return () => {
+      small.removeEventListener('change', sync)
+      medium.removeEventListener('change', sync)
+      coarse.removeEventListener('change', sync)
+    }
+  }, [])
   const terrainItems: FolderItem[] = propertyData.gallery
     .filter((image) => /portada|terreno/.test(image.src))
     .map((image, index) => ({
@@ -46,7 +79,7 @@ export const Gallery = () => {
               paperColor="#FFFFFF"
               tabPosition="left"
               layout="spread"
-              size={1.2}
+              size={folderSize}
               openOn="click"
               frost={0.25}
               tilt={0.5}
@@ -54,7 +87,7 @@ export const Gallery = () => {
               bounce={0.4}
               peek
               intro
-              draggable
+              draggable={canDrag}
               zoomOnClick
               theme="light"
             />
@@ -71,14 +104,14 @@ export const Gallery = () => {
               paperColor="#FFFFFF"
               tabPosition="right"
               layout="spread"
-              size={1.2}
+              size={folderSize}
               openOn="click"
               tilt={0.5}
               speed={1}
               bounce={0.4}
               peek
               intro
-              draggable
+              draggable={canDrag}
               zoomOnClick
               theme="light"
             />
@@ -89,7 +122,7 @@ export const Gallery = () => {
         </div>
 
         <p className="mt-10 text-center text-[13px] text-[var(--oliva)]" data-reveal="fade">
-          Haz clic en cada carpeta para descubrir sus fotos.
+          Toca o haz clic en cada carpeta para descubrir sus fotos.
         </p>
       </div>
     </section>

@@ -63,8 +63,8 @@ export const Contacto = () => {
                       rel="noopener noreferrer"
                       className={
                         index === 0
-                          ? 'mt-auto inline-flex w-full items-center justify-center rounded-full bg-[var(--dorado-champan)] px-6 py-3 text-[13px] font-semibold tracking-[0.12em] text-[var(--bosque)] transition-opacity hover:opacity-90'
-                          : 'mt-auto inline-flex w-full items-center justify-center rounded-full border-2 border-[var(--dorado-champan)] px-6 py-3 text-[13px] font-semibold tracking-[0.12em] text-[var(--bosque)] transition-colors hover:bg-[var(--dorado-champan)]/10'
+                          ? 'mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--dorado-champan)] px-6 py-3.5 text-[13px] font-semibold tracking-[0.12em] text-[var(--bosque)] transition-opacity hover:opacity-90'
+                          : 'mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-full border-2 border-[var(--dorado-champan)] px-6 py-3.5 text-[13px] font-semibold tracking-[0.12em] text-[var(--bosque)] transition-colors hover:bg-[var(--dorado-champan)]/10'
                       }
                     >
                       {item.action}
@@ -89,7 +89,7 @@ export const Contacto = () => {
                 <a
                   key={item.phone}
                   href={`tel:+${item.whatsapp}`}
-                  className="group inline-flex items-center gap-3 text-white transition-colors hover:text-[var(--dorado-champan)]"
+                  className="group inline-flex min-h-11 items-center gap-3 py-1.5 text-white transition-colors hover:text-[var(--dorado-champan)]"
                 >
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-white/15 bg-white/5 text-[var(--dorado-champan)] transition-colors group-hover:border-[var(--dorado-champan)]">
                     <Phone className="h-4 w-4" strokeWidth={1.75} />
