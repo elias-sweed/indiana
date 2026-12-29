@@ -161,6 +161,9 @@ export const Hero = () => {
 
       {/* Contenido: se centra en el espacio libre y el indicador va en flujo, sin superponerse */}
       <div className="hero-content relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pb-1 pt-24 text-center sm:px-6 sm:pb-5 sm:pt-32">
+        <div className="hero-badge absolute top-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-[var(--dorado-champan)] text-[var(--bosque)] text-xs uppercase rounded-full px-4 py-1 shadow-lg">
+          <span className="font-semibold">ES IMPORTANTE</span>
+        </div>
         <p
           data-hero
           className="hero-eyebrow mb-4 text-[10px] uppercase tracking-[0.24em] text-white/75 sm:mb-6 sm:text-[11px] sm:tracking-[0.3em] md:text-xs"
