@@ -94,6 +94,32 @@ export const Conectividad = () => {
             </figure>
           </div>
         </div>
+
+        {/* Vistas de la zona */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <figure className="relative h-56 md:h-auto">
+            <img
+              src="/images/frente_grifoo.jpg"
+              alt="Esa pinta que ve ahí es del grifo César justo da al terreno"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--bosque)]/85 to-transparent px-4 pb-3 pt-10 text-[11px] uppercase tracking-[0.18em] text-white">
+              Grifo César · área del terreno
+            </figcaption>
+          </figure>
+          <figure className="relative h-56 md:h-auto">
+            <img
+              src="/images/grifoo.jpg"
+              alt="La imagen grifoo es la que da al rio Porque ahí podrás decir que tiene vista al río Amazonas por estás ubicada frente a ella"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--bosque)]/85 to-transparent px-4 pb-3 pt-10 text-[11px] uppercase tracking-[0.18em] text-white">
+              Río Amazonas · vista
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   )
