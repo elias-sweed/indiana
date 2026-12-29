@@ -80,7 +80,7 @@ export const propertyData: PropertyData = {
   contact: {
     whatsapp1: '901551302',
     whatsapp2: '900449852',
-    phone1: '92778072',
+    phone1: '927780072',
     phone2: '',
   },
 }
