@@ -49,7 +49,7 @@ export const Footer = () => {
             <ul className="space-y-0 text-[13px] text-white/50">
               <li>
                 <a
-                  href={`https://wa.me/${contact.whatsapp1}`}
+                  href={`https://wa.me/${contact.phone1}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center transition-colors hover:text-white"
@@ -59,12 +59,22 @@ export const Footer = () => {
               </li>
               <li>
                 <a
+                  href={`https://wa.me/${contact.whatsapp1}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                >
+                  {contact.whatsapp1}
+                </a>
+              </li>
+              <li>
+                <a
                   href={`https://wa.me/${contact.whatsapp2}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center transition-colors hover:text-white"
                 >
-                  {contact.phone2}
+                  {contact.whatsapp2}
                 </a>
               </li>
             </ul>
