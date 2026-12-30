@@ -118,7 +118,7 @@ export const Hero = () => {
       <div data-hero-bg className="absolute inset-0" aria-hidden="true">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url("/images/carretera.jpg")` }}
+          
         />
         {videoMounted && (
           <video
