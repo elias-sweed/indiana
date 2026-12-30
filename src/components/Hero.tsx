@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowDown } from 'lucide-react'
-import { propertyData } from '../data/property'
 
 // Video de entrada: la portada con un zoom suave que termina en portada-zoom.jpg.
 // Se reproduce al cargar la página y se repite al volver a subir hasta la portada.
@@ -112,7 +111,7 @@ export const Hero = () => {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--bosque)]"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-(--bosque)"
     >
       {/* Portada: imagen final + video con zoom de entrada */}
       <div data-hero-bg className="absolute inset-0" aria-hidden="true">
@@ -135,7 +134,7 @@ export const Hero = () => {
             autoPlay
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             tabIndex={-1}
             onPlaying={() => setVideoPlaying(true)}
             onEnded={() => {
@@ -155,7 +154,7 @@ export const Hero = () => {
         )}
       </div>
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[var(--bosque)]/70 via-[var(--bosque)]/45 to-[var(--bosque)]/85"
+        className="absolute inset-0 bg-linear-to-b from-(--bosque)/70 via-(--bosque)/45 to-(--bosque)/85"
         aria-hidden="true"
       />
 
@@ -182,7 +181,7 @@ export const Hero = () => {
         <div data-hero className="flex flex-col justify-center gap-4 sm:flex-row">
           <a
             href="#propiedad"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-[13px] font-semibold tracking-[0.15em] text-[var(--bosque)] transition-colors hover:bg-[var(--blanco-calido)]"
+            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-[13px] font-semibold tracking-[0.15em] text-(--bosque)sition-colors hover:bg-(--blanco-calido)"
           >
             DESCUBRIR LA PROPIEDAD
           </a>
