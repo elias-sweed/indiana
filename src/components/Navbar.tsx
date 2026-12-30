@@ -76,8 +76,8 @@ export const Navbar = () => {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[var(--blanco-calido)]/95 shadow-sm backdrop-blur-md'
-            : 'bg-gradient-to-b from-[var(--bosque)]/60 to-transparent'
+            ? 'bg-(--blanco-calido)/95 shadow-sm backdrop-blur-md'
+            : 'bg-linear-to-b from-(--bosque)/60 to-transparent'
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:px-6 sm:py-4">
@@ -85,13 +85,13 @@ export const Navbar = () => {
             href="#inicio"
             onClick={() => setActiveIndex(0)}
             className={`-my-2 shrink-0 py-2 leading-none transition-colors ${
-              isScrolled ? 'text-[var(--bosque)]' : 'text-white'
+              isScrolled ? 'text-(--bosque)' : 'text-white'
             }`}
           >
             <span className="block text-[15px] font-semibold tracking-[0.2em]">INDIANA</span>
             <span
               className={`mt-1 block text-[9px] tracking-[0.35em] ${
-                isScrolled ? 'text-[var(--oliva)]' : 'text-white/70'
+                isScrolled ? 'text-(--oliva)' : 'text-white/70'
               }`}
             >
               REAL ESTATE
@@ -120,7 +120,7 @@ export const Navbar = () => {
             <a
               href="#contacto"
               onClick={() => setActiveIndex(NAV_LINKS.length - 1)}
-              className="hidden min-h-11 items-center rounded-full bg-[var(--dorado-champan)] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--bosque)] transition-opacity hover:opacity-90 sm:inline-flex"
+              className="hidden min-h-11 items-center rounded-full bg-(--dorado-champan) px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-(--bosque) transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Solicitar información
             </a>
@@ -132,7 +132,7 @@ export const Navbar = () => {
               aria-controls="mobile-menu"
               className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors lg:hidden ${
                 isScrolled
-                  ? 'text-[var(--bosque)] hover:bg-[var(--bosque)]/5'
+                  ? 'text-(--bosque) hover:bg-(--bosque)/5'
                   : 'text-white hover:bg-white/10'
               }`}
             >
@@ -146,7 +146,7 @@ export const Navbar = () => {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[var(--bosque)] px-5 py-5 sm:px-6 sm:py-6 lg:hidden"
+          className="fixed inset-0 z-60 flex flex-col overflow-y-auto bg-(--bosque) px-5 py-5 sm:px-6 sm:py-6 lg:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="text-[15px] font-semibold leading-none tracking-[0.2em] text-white">
@@ -171,7 +171,7 @@ export const Navbar = () => {
               if ((event.target as Element).closest('a')) setIsMenuOpen(false)
             }}
           >
-            <p className="mb-5 text-[10px] uppercase tracking-[0.32em] text-[var(--dorado-champan)]">
+            <p className="mb-5 text-[10px] uppercase tracking-[0.32em] text-(--dorado-champan)">
               Navegación
             </p>
             <GooeyNav
@@ -191,7 +191,7 @@ export const Navbar = () => {
               className="menu-nav max-w-full justify-center"
               style={OVERLAY_FRAME_TAP}
             />
-            <p className="menu-note mt-8 max-w-[17rem] text-center text-[13px] leading-relaxed text-white/55">
+            <p className="menu-note mt-8 max-w-68 text-center text-[13px] leading-relaxed text-white/55">
               Terreno de 1 000 m² en Indiana, Loreto. Atención directa con el propietario.
             </p>
           </div>
@@ -202,7 +202,7 @@ export const Navbar = () => {
               setActiveIndex(NAV_LINKS.length - 1)
               setIsMenuOpen(false)
             }}
-            className="inline-flex w-full shrink-0 items-center justify-center rounded-full bg-[var(--dorado-champan)] px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--bosque)]"
+            className="inline-flex w-full shrink-0 items-center justify-center rounded-full bg-(--dorado-champan) px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-(--bosque)"
           >
             Solicitar información
           </a>

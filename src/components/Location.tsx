@@ -31,12 +31,12 @@ export const Location = () => {
   }, [])
 
   return (
-    <section id="ubicacion" className="bg-[var(--blanco-calido)] py-24 md:py-32">
+    <section id="ubicacion" className="bg-(--blanco-calido) py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">
           <p
             data-reveal="fade"
-            className="mb-4 text-xs uppercase tracking-[0.2em] text-[var(--oliva)]"
+            className="mb-4 text-xs uppercase tracking-[0.2em] text-(--oliva)"
           >
             EN EL CENTRO DE TODO
           </p>
@@ -48,12 +48,12 @@ export const Location = () => {
           {REFERENCES.map(({ name, detail, icon: Icon }) => (
             <div key={name} data-reveal className="group h-full transition-[translate] duration-300 hover:-translate-y-1">
               <ElectricCard>
-                <div className="h-full rounded-2xl border-l-4 border-[var(--dorado-champan)] bg-white p-6 shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--blanco-calido)]">
-                    <Icon className="h-6 w-6 text-[var(--bosque)]" strokeWidth={1.75} />
+                <div className="h-full rounded-2xl border-l-4 border-(--dorado-champan) bg-white p-6 shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-(--blanco-calido)">
+                    <Icon className="h-6 w-6 text-(--bosque)" strokeWidth={1.75} />
                   </div>
-                  <h3 className="text-[15px] font-medium leading-snug text-[var(--bosque)]">{name}</h3>
-                  <p className="mt-1 text-sm text-[var(--oliva)]">{detail}</p>
+                  <h3 className="text-[15px] font-medium leading-snug text-(--bosque)">{name}</h3>
+                  <p className="mt-1 text-sm text-(--oliva)">{detail}</p>
                 </div>
               </ElectricCard>
             </div>
@@ -63,7 +63,7 @@ export const Location = () => {
         {/* Mapa interactivo + fotos reales */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div data-reveal="left">
-            <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--bosque)]/10 bg-white shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-(--bosque)/10 bg-white shadow-sm">
               {staticMap ? (
                 <a
                   href={location.mapsUrl}
@@ -79,10 +79,10 @@ export const Location = () => {
                     height={1140}
                     loading="lazy"
                     decoding="async"
-                    className="h-[380px] w-full object-cover md:h-[440px]"
+                    className="h-95 w-full object-cover md:h-110"
                   />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/50 via-black/15 to-transparent p-3 pt-14">
-                    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[var(--bosque)] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-white shadow-lg transition-transform duration-300 group-active:scale-95">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-black/50 via-black/15 to-transparent p-3 pt-14">
+                    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-(--bosque) px-4 py-2.5 text-[12px] font-semibold uppercase tracking-widest text-white shadow-lg transition-transform duration-300 group-active:scale-95">
                       Abrir mapa
                       <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
                     </span>
@@ -95,7 +95,7 @@ export const Location = () => {
                 <iframe
                   title="Ubicación de Indiana, Loreto en el mapa"
                   src={location.embedUrl}
-                  className="h-[380px] w-full md:h-[440px]"
+                  className="h-95 w-full md:h-110"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
@@ -106,35 +106,35 @@ export const Location = () => {
               href={location.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--bosque)] px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-(--bosque) px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
             >
               Ver mapa más grande
             </a>
           </div>
 
           <div data-reveal="right">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--oliva)]">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-(--oliva)">
               Indiana, Loreto
             </h3>
 
-            <p className="mb-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            <p className="mb-6 text-[15px] leading-relaxed text-(--text-secondary)">
               Indiana es un distrito de la provincia de Maynas, departamento de Loreto, en la
               región amazónica del Perú. Su entorno natural, el río y la vida local forman parte
               de la identidad de la zona.
             </p>
 
-            <ul className="mb-8 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] text-[var(--oliva)]">
+            <ul className="mb-8 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] text-(--oliva)">
               <li>
-                <strong className="text-[var(--bosque)]">Provincia:</strong> Maynas
+                <strong className="text-(--bosque)">Provincia:</strong> Maynas
               </li>
               <li>
-                <strong className="text-[var(--bosque)]">Departamento:</strong> Loreto
+                <strong className="text-(--bosque)">Departamento:</strong> Loreto
               </li>
               <li>
-                <strong className="text-[var(--bosque)]">Región:</strong> Amazónica
+                <strong className="text-(--bosque)">Región:</strong> Amazónica
               </li>
               <li>
-                <strong className="text-[var(--bosque)]">País:</strong> Perú
+                <strong className="text-(--bosque)">País:</strong> Perú
               </li>
             </ul>
 

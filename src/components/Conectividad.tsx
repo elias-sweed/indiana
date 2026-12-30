@@ -97,7 +97,7 @@ export const Conectividad = () => {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
           <figure className="relative h-64 md:h-[400px] w-full">
             <img
-              src="/images/frente_grifoo.jpg"
+              src="/images/frente_grifoo.png"
               alt="Referencia del frente de la casa en venta: vista del grifo César"
               loading="lazy"
               className="w-full h-full object-cover object-center"
@@ -108,7 +108,7 @@ export const Conectividad = () => {
           </figure>
           <figure className="relative h-64 md:h-[400px] w-full">
             <img
-              src="/images/grifoo.jpg"
+              src="/images/grifoo.png"
               alt="Vista al río Amazonas desde el terreno: ubicación frontal"
               loading="lazy"
               className="w-full h-full object-cover object-center"
