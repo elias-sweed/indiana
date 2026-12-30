@@ -44,16 +44,16 @@ export const Location = () => {
         </div>
 
         {/* Referencias cercanas */}
-        <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {REFERENCES.map(({ name, detail, icon: Icon }) => (
             <div key={name} data-reveal className="group h-full transition-[translate] duration-300 hover:-translate-y-1">
               <ElectricCard>
-                <div className="h-full rounded-2xl border-l-4 border-(--dorado-champan) bg-white p-6 shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-(--blanco-calido)">
-                    <Icon className="h-6 w-6 text-(--bosque)" strokeWidth={1.75} />
+                <div className="flex h-full flex-col rounded-2xl border border-(--dorado-champan)/15 bg-gradient-to-b from-[#1D3529] to-[#162920] p-6 shadow-lg shadow-black/15 transition-colors duration-300 group-hover:from-[#213D2F] group-hover:to-[#182E23]">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-(--dorado-champan)/15 ring-1 ring-(--dorado-champan)/25">
+                    <Icon className="h-6 w-6 text-(--dorado-champan)" strokeWidth={1.75} />
                   </div>
-                  <h3 className="text-[15px] font-medium leading-snug text-(--bosque)">{name}</h3>
-                  <p className="mt-1 text-sm text-(--oliva)">{detail}</p>
+                  <h3 className="text-[15px] font-semibold leading-snug text-white">{name}</h3>
+                  <p className="mt-1 text-[13px] text-(--dorado-champan)/85">{detail}</p>
                 </div>
               </ElectricCard>
             </div>
@@ -63,7 +63,7 @@ export const Location = () => {
         {/* Mapa interactivo + fotos reales */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div data-reveal="left">
-            <div className="mb-6 overflow-hidden rounded-2xl border border-(--bosque)/10 bg-white shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-2xl border border-(--bosque)/15 bg-white shadow-md">
               {staticMap ? (
                 <a
                   href={location.mapsUrl}
@@ -106,47 +106,58 @@ export const Location = () => {
               href={location.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-(--bosque) px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-(--bosque) px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition-all hover:bg-[#1D3529] hover:shadow-md"
             >
               Ver mapa más grande
+              <ExternalLink className="h-4 w-4 text-(--dorado-champan)" strokeWidth={2} />
             </a>
           </div>
 
-          <div data-reveal="right">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-(--oliva)">
-              Indiana, Loreto
-            </h3>
+          <div data-reveal="right" className="flex flex-col justify-between">
+            <div>
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-(--dorado-champan)">
+                Indiana, Loreto
+              </h3>
 
-            <p className="mb-6 text-[15px] leading-relaxed text-(--text-secondary)">
-              Indiana es un distrito de la provincia de Maynas, departamento de Loreto, en la
-              región amazónica del Perú. Su entorno natural, el río y la vida local forman parte
-              de la identidad de la zona.
-            </p>
+              <p className="mb-6 text-[15px] leading-relaxed text-(--text-secondary)">
+                Indiana es un distrito de la provincia de Maynas, departamento de Loreto, en la
+                región amazónica del Perú. Su entorno natural, el río y la vida local forman parte
+                de la identidad de la zona.
+              </p>
 
-            <ul className="mb-8 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] text-(--oliva)">
-              <li>
-                <strong className="text-(--bosque)">Provincia:</strong> Maynas
-              </li>
-              <li>
-                <strong className="text-(--bosque)">Departamento:</strong> Loreto
-              </li>
-              <li>
-                <strong className="text-(--bosque)">Región:</strong> Amazónica
-              </li>
-              <li>
-                <strong className="text-(--bosque)">País:</strong> Perú
-              </li>
-            </ul>
+              <ul className="mb-8 grid grid-cols-2 gap-3 text-[14px]">
+                {[
+                  { label: 'Provincia', value: 'Maynas' },
+                  { label: 'Departamento', value: 'Loreto' },
+                  { label: 'Región', value: 'Amazónica' },
+                  { label: 'País', value: 'Perú' },
+                ].map(({ label, value }) => (
+                  <li
+                    key={label}
+                    className="rounded-xl border border-(--bosque)/10 bg-white/80 px-4 py-3 shadow-xs"
+                  >
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-(--oliva)">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 block font-medium text-(--bosque)">{value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className="grid grid-cols-2 gap-4">
               {districtPhotos.map((photo) => (
-                <img
+                <div
                   key={photo.src}
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="h-52 w-full rounded-2xl object-cover md:h-60"
-                />
+                  className="group overflow-hidden rounded-2xl shadow-md ring-1 ring-(--bosque)/10"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-60"
+                  />
+                </div>
               ))}
             </div>
           </div>

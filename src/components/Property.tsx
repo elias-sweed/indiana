@@ -24,7 +24,7 @@ export const Property = () => {
           <SectionTitle>TU PRÓXIMA INVERSIÓN ESTÁ EN INDIANA</SectionTitle>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(({ label, value, icon: Icon }) => (
             <div
               key={label}
@@ -32,12 +32,14 @@ export const Property = () => {
               className="group h-full transition-[translate] duration-300 hover:-translate-y-1"
             >
               <ElectricCard>
-                <div className="h-full rounded-2xl border-l-4 border-[var(--dorado-champan)] bg-white p-6 shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--blanco-calido)]">
-                    <Icon className="h-6 w-6 text-[var(--bosque)]" strokeWidth={1.75} />
+                <div className="flex h-full flex-col rounded-2xl border border-[var(--dorado-champan)]/15 bg-gradient-to-b from-[#1D3529] to-[#162920] p-6 shadow-lg shadow-black/15 transition-colors duration-300 group-hover:from-[#213D2F] group-hover:to-[#182E23]">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--dorado-champan)]/15 ring-1 ring-[var(--dorado-champan)]/25">
+                    <Icon className="h-6 w-6 text-[var(--dorado-champan)]" strokeWidth={1.75} />
                   </div>
-                  <p className="mb-1 text-xs uppercase tracking-wider text-[var(--oliva)]">{label}</p>
-                  <p className="text-[15px] font-medium leading-snug text-[var(--bosque)]">{value}</p>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--dorado-champan)]">
+                    {label}
+                  </p>
+                  <p className="text-[15px] font-medium leading-snug text-white">{value}</p>
                 </div>
               </ElectricCard>
             </div>

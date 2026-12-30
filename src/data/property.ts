@@ -3,6 +3,12 @@ export type GalleryImage = {
   alt: string
 }
 
+export type ContactNumber = {
+  display: string
+  whatsapp: string
+  tel: string
+}
+
 export type PropertyData = {
   id: string
   title: string
@@ -26,12 +32,7 @@ export type PropertyData = {
     toMazanMinutes: number
     roadProject: string
   }
-  contact: {
-    whatsapp1: string
-    whatsapp2: string
-    phone1: string
-    phone2: string
-  }
+  contacts: ContactNumber[]
 }
 
 const LAT = -3.4997
@@ -77,10 +78,9 @@ export const propertyData: PropertyData = {
     toMazanMinutes: 15,
     roadProject: 'Carretera Iquitos – Mazán – Indiana por el puente Nanay',
   },
-  contact: {
-    whatsapp1: '901551302',
-    whatsapp2: '900449852',
-    phone1: '927780072',
-    phone2: '',
-  },
+  contacts: [
+    { display: '927 780 072', whatsapp: '51927780072', tel: '+51927780072' },
+    { display: '901 551 302', whatsapp: '51901551302', tel: '+51901551302' },
+    { display: '900 449 852', whatsapp: '51900449852', tel: '+51900449852' },
+  ],
 }
