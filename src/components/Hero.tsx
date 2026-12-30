@@ -182,10 +182,7 @@ export const Hero = () => {
           data-hero
           className="hero-subtitle mx-auto mb-6 max-w-2xl text-[15px] leading-relaxed text-white/75 sm:mb-10 sm:text-base md:text-lg"
         >
-          Casa en venta en Indiana, Loreto · Frente al río Amazonas
-        </p>
-        <p className="hero-subtitle mx-auto mb-6 max-w-2xl text-[13px] leading-relaxed text-white/75 sm:mb-10 sm:text-base md:text-lg">
-          Mazán a Indiana por carretera 15 min
+          Terreno ubicado en Calle Malecón San José, Indiana – Loreto.
         </p>
 
         <div data-hero className="hero-actions flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
