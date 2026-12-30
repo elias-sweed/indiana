@@ -490,10 +490,12 @@ const ElectricBorder = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const [generation, setGeneration] = useState(0);
   const [noGl, setNoGl] = useState(false);
+  const [inRange, setInRange] = useState(false);
   const [coarsePointer] = useState(
     () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches)
   );
   const lite = (staticOnCoarse && coarsePointer) || noGl;
+  const useGl = !lite && inRange;
 
   const base = parseColor(color);
   const lightTheme = theme === 'light';
@@ -528,8 +530,23 @@ const ElectricBorder = ({
     wakeRef.current?.();
   });
 
+  // Monta WebGL2 solo cerca del viewport para no superar el límite de contextos del navegador (y no expulsar el menú)
   useEffect(() => {
     if (lite) return;
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        setInRange(entries.some(entry => entry.isIntersecting));
+      },
+      { rootMargin: '250px 0px' }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [lite]);
+
+  useEffect(() => {
+    if (!useGl) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -846,14 +863,20 @@ const ElectricBorder = ({
       if (!gl.isContextLost()) {
         gl.deleteVertexArray(vao);
         gl.deleteProgram(program.program);
+        // Libera el slot WebGL2 inmediatamente al desmontar el canvas (sin romper StrictMode)
+        queueMicrotask(() => {
+          if (!canvas.isConnected && !gl.isContextLost()) {
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+          }
+        });
       }
     };
-  }, [generation, lite]);
+  }, [generation, useGl]);
 
   return (
     <div ref={containerRef} className={`relative isolate ${className}`.trim()} style={{ borderRadius, ...style }}>
       {children}
-      {lite ? (
+      {!useGl ? (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute z-[1]"
@@ -866,6 +889,7 @@ const ElectricBorder = ({
         />
       ) : (
         <canvas
+          key={generation}
           ref={canvasRef}
           className="pointer-events-none absolute z-[1] block"
           style={{ top: -MARGIN, left: -MARGIN }}

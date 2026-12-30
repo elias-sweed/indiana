@@ -337,6 +337,7 @@ const GooeyNav = ({
   style,
 }: GooeyNavProps) => {
   const [innerIndex, setInnerIndex] = useState(initialActiveIndex)
+  const [generation, setGeneration] = useState(0)
   const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1))
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -382,8 +383,9 @@ const GooeyNav = ({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
     const pipeline = gl ? build(gl) : null
-    fallback.style.display = pipeline ? 'none' : 'block'
-    canvas.style.display = pipeline ? 'block' : 'none'
+    let lost = !pipeline || !gl || gl.isContextLost()
+    fallback.style.display = lost ? 'block' : 'none'
+    canvas.style.display = lost ? 'none' : 'block'
 
     const view = { width: 0, height: 0 }
     let rects: Rect[] = []
@@ -589,7 +591,9 @@ const GooeyNav = ({
       }
       overlay.style.visibility = 'visible'
 
-      if (!pipeline || !gl) {
+      if (!pipeline || !gl || lost || gl.isContextLost()) {
+        canvas.style.display = 'none'
+        fallback.style.display = 'block'
         const box = shape(target, 1)
         if (box) {
           fallback.style.transform = `translate(${box.x.toFixed(2)}px, ${box.y.toFixed(2)}px)`
@@ -837,6 +841,19 @@ const GooeyNav = ({
     resizeObserver.observe(stage)
     resizeObserver.observe(list)
 
+    const onContextLost = (event: Event) => {
+      event.preventDefault()
+      lost = true
+      cancelAnimationFrame(raf)
+      raf = 0
+      canvas.style.display = 'none'
+      fallback.style.display = 'block'
+      render()
+    }
+    const onContextRestored = () => setGeneration((value) => value + 1)
+
+    canvas.addEventListener('webglcontextlost', onContextLost)
+    canvas.addEventListener('webglcontextrestored', onContextRestored)
     list.addEventListener('pointerover', onOver)
     list.addEventListener('pointerleave', onLeave)
 
@@ -860,15 +877,17 @@ const GooeyNav = ({
       disposed = true
       cancelAnimationFrame(raf)
       resizeObserver.disconnect()
+      canvas.removeEventListener('webglcontextlost', onContextLost)
+      canvas.removeEventListener('webglcontextrestored', onContextRestored)
       list.removeEventListener('pointerover', onOver)
       list.removeEventListener('pointerleave', onLeave)
-      if (gl && pipeline) {
+      if (gl && pipeline && !gl.isContextLost()) {
         gl.deleteBuffer(pipeline.buffer)
         gl.deleteProgram(pipeline.program)
       }
       engineRef.current = null
     }
-  }, [items.length])
+  }, [items.length, generation])
 
   useEffect(() => {
     engineRef.current?.go(current)
