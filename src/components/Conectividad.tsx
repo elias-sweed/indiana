@@ -118,6 +118,18 @@ export const Conectividad = () => {
             </figcaption>
           </figure>
         </div>
+        {/* Ruta carretera */}
+        <figure className="relative h-64 md:h-[400px] w-full mt-8">
+          <img
+            src="/images/carretera.jpg"
+            alt="Ruta Mazán a Indiana por carretera"
+            loading="lazy"
+            className="w-full h-full object-cover object-center"
+          />
+          <figcaption className="absolute inset-x-0 bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-[var(--bosque)]/80 via-[var(--bosque)]/50 to-transparent p-4 text-center text-[11px] uppercase text-white/90">
+            Mazán a Indiana por carretera 15 min
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
